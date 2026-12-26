@@ -163,6 +163,7 @@ await runBars({
         const med = median(scored.map((x) => x.s));
         const exposure = Math.max(0.25, Math.min(1, 0.55 + 0.45 * Math.tanh(med)));
         const weightCap = state.hello.caps.max_weight_bps / 10_000;
+        const want = scored.slice(0, TOP_K);
         targets = new Map(want.map((x) => [x.symbol, Math.min(weightCap, exposure / want.length)]));
         for (const [symbol, pos] of state.positions) {
           if (stopped.has(symbol)) continue;
