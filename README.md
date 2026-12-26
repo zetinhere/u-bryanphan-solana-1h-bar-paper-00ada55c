@@ -17,7 +17,7 @@ only, ranked by net PnL against the equal-weight buy-and-hold baseline).
    ranked by volatility-normalised 24h log return and the top 4 are held (4 × the
    25% weight cap = full deployment when conditions are good). Total exposure
    scales with the median score across the universe: a broad downtrend (negative
-   median) eases exposure toward ~25%, a broad uptrend raises it to 100%. Wide
+   median) eases exposure toward ~35%, a broad uptrend raises it to 100%. Wide
    no-trade bands keep turnover — and the fee/slippage drag — low.
 
 Sells are sent first; buys they fund go out on the next bar, since a sell's

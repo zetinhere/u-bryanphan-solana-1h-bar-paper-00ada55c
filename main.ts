@@ -12,10 +12,10 @@
 //   3. Rotate to strength every 8 bars once 24 bars of history exist: rank symbols
 //      by volatility-normalised 24h log return, hold the top 4 (4 x the 25% weight
 //      cap = full deployment when conditions are good), and scale total exposure
-//      with the median score across the universe (0.55 + 0.45*tanh(median),
-//      clamped to [0.25, 1]): in a broad downtrend the median score is negative
-//      and exposure eases toward 25%; in a broad uptrend it rises to 100%. Wide
-//      no-trade bands (buy only below ~67% of target, trim only above ~220% of
+//      with the median score across the universe (0.65 + 0.35*tanh(median),
+//      clamped to [0.35, 1]): in a broad downtrend the median score is negative
+//      and exposure eases toward 35%; in a broad uptrend it rises to 100%. Wide
+//      no-trade bands (buy only below ~74% of target, trim only above ~180% of
 //      target) keep turnover, and therefore the 10bps fee + slippage drag, low.
 //      (Rank hysteresis was tried and dropped: keeping 5th-6th ranked symbols
 //      held losers longer and graded worse locally.)
@@ -33,8 +33,8 @@ const TOP_K = 4;
 const STOP_EARLY = 0.035;
 const STOP_EARLY_BARS = 28;
 const STOP_LATE = 0.08;
-const BUY_BAND = 1.5; // buy when target > current * BUY_BAND
-const SELL_BAND = 0.45; // trim when target < current * SELL_BAND
+const BUY_BAND = 1.35; // buy when target > current * BUY_BAND
+const SELL_BAND = 0.55; // trim when target < current * SELL_BAND
 const BUY_SLIPPAGE_BPS = 600;
 const SELL_SLIPPAGE_BPS = 1000;
 
@@ -161,7 +161,7 @@ await runBars({
       if (scored.length > 0) {
         scored.sort((a, b) => b.s - a.s || (a.symbol < b.symbol ? -1 : 1));
         const med = median(scored.map((x) => x.s));
-        const exposure = Math.max(0.25, Math.min(1, 0.55 + 0.45 * Math.tanh(med)));
+        const exposure = Math.max(0.35, Math.min(1, 0.65 + 0.35 * Math.tanh(med)));
         const weightCap = state.hello.caps.max_weight_bps / 10_000;
         const want = scored.slice(0, TOP_K);
         targets = new Map(want.map((x) => [x.symbol, Math.min(weightCap, exposure / want.length)]));
