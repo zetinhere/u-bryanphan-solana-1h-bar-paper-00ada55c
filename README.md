@@ -8,7 +8,7 @@ only, ranked by net PnL against the equal-weight buy-and-hold baseline).
 1. **Blind start, hedged.** On the first tradable bar there is no history to rank
    anything with, so the bot deploys 85% of capital as an equal basket over every
    priced symbol — close to the buy-and-hold baseline — and keeps 15% in reserve.
-2. **Protect the blind basket.** A 4.5% trailing stop per position for the first
+2. **Protect the blind basket.** A 3.5% trailing stop per position for the first
    28 bars cuts a symbol that is clearly breaking down before the first rotation
    can see it. Afterwards the stop widens to 8% (catastrophe only): tight stops in
    a choppy uptrend mostly sell every dip, so the rotation does the day-to-day
